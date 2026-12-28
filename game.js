@@ -1,15 +1,15 @@
-// Firefly Night Shift. Wake the lanterns that doze off, fetch nectar at the moonflower, last until dawn.
+// Firefly Night Shift. Wake the lamps that doze off, fetch nectar at the moonflower, last until dawn.
 const NAMES = { rose: "Rose", iris: "Iris", lily: "Lily", marigold: "Marigold", violet: "Violet", poppy: "Poppy", fern: "Fern", bluebell: "Bluebell" };
 const FULL = 3;         // drops of nectar you can carry
 const TOO_DARK = 4;     // this many asleep at once and the night is lost
-const WARNING = 5;      // seconds of flicker before a lantern goes out
+const WARNING = 8;      // seconds of flicker before a lamp goes out
 
 const lamps = Loaded.objects().filter(o => o.kind === "light")
   .map(o => ({ id: o.id, x: o.x, y: o.y, state: "awake", since: 0, rested: 0, shown: true }));
 const flower = Loaded.objects().find(o => o.id === "moonflower");
 const fw = flower.width || 2, fd = flower.depth || 1;
 
-let nectar = FULL, now = 0, next = 2.5, last = "", running = true, asked = null;
+let nectar = FULL, now = 0, next = 2.5, last = "", running = true;
 let quietUntil = 0, sayAgain = 0, message = "", chapter = 0, gust = false;
 const dew = {};
 
@@ -42,7 +42,7 @@ function wake(l) {
   tell((early ? "Just in time! +20" : NAMES[l.id] + " is awake +10") + "   Nectar " + drops(), 1.6);
 }
 
-// Everything beside you happens by itself: the moonflower fills you up, sleepy lanterns get a drop.
+// Everything beside you happens by itself: the moonflower fills you up, sleepy lamps get a drop.
 function lookAround(p) {
   if (nextTo(flower.x, flower.y, fw, fd, p) && nectar < FULL) {
     nectar = FULL;
@@ -53,10 +53,9 @@ function lookAround(p) {
     if (nectar) wake(l);
     else tell("No nectar left. The moonflower has more!", 1.8);
   }
-  asked = null;
 }
 
-// Tap a lantern or the flower and you walk there.
+// Tap a lamp or the flower and you walk there.
 function goTo(x, y, w, d) {
   const p = Loaded.state().player, spots = [];
   for (let i = x - 1; i <= x + w; i++) for (let j = y - 1; j <= y + d; j++) if (nextTo(x, y, w, d, { x: i, y: j })) spots.push({ x: i, y: j });
@@ -65,11 +64,17 @@ function goTo(x, y, w, d) {
   for (const s of spots) if (Loaded.walk(s.x, s.y)) return;
 }
 
-function pace() {           // seconds until the next lantern gets drowsy
-  if (now < 25) return 4.2;
-  if (now < 50) return 3.4;
-  if (now < 75) return 3.0;
-  return 2.6;
+function fellAsleep(l) {
+  const dark = asleep();
+  if (dark === TOO_DARK - 1 && Object.keys(dew).length < 2) tell("Three asleep! Grab blue moon dew, it wakes them all", 2.6);
+  else tell(NAMES[l.id] + " fell asleep!   Asleep " + dark + " of " + TOO_DARK, 1.6);
+}
+
+function pace() {           // seconds until the next lamp gets drowsy
+  if (now < 25) return 5.6;
+  if (now < 50) return 4.8;
+  if (now < 75) return 4.4;
+  return 3.6;
 }
 function doze() {
   // Never one that was woken a moment ago, and never the same one twice in a row.
@@ -80,13 +85,13 @@ function doze() {
   l.state = "drowsy"; l.since = now; last = l.id;
 }
 
-Loaded.on("start", () => tell("A lantern flickers? Tap it to wake its fireflies!", 5));
+Loaded.on("start", () => tell("A lamp flickers? Tap it to wake its fireflies!", 5));
 Loaded.on("enter", p => {
   if (!running) return;
   if (p.object && p.object.kind === "crystal" && !dew[p.object.id]) {
     dew[p.object.id] = true;
     for (const l of lamps) { l.state = "awake"; l.rested = now; show(l, true); }
-    tell("Moon dew! Every lantern is awake", 2.5);
+    tell("Moon dew! Every lamp is awake", 2.5);
   }
   lookAround(p);
 });
@@ -103,8 +108,8 @@ Loaded.on("tick", ({ elapsed }) => {
   now = elapsed;
   for (const l of lamps) if (l.state === "drowsy") {
     const t = now - l.since;
-    if (t >= WARNING) { l.state = "asleep"; show(l, false); tell(NAMES[l.id] + " fell asleep!   Asleep " + asleep() + " of " + TOO_DARK, 1.6); }
-    else show(l, (t * (t > 3 ? 5 : 2.5)) % 1 > .45);
+    if (t >= WARNING) { l.state = "asleep"; show(l, false); fellAsleep(l); }
+    else show(l, (t * (t > 5 ? 5 : 2.5)) % 1 > .45);
   }
   const { player, seconds } = Loaded.state();
   const beside = lamps.find(l => l.state !== "awake" && nextTo(l.x, l.y, 1, 1, player));
@@ -126,6 +131,6 @@ Loaded.on("tick", ({ elapsed }) => {
     running = false;
     const lit = lamps.length - asleep();
     Loaded.addScore(100 + lit * 10);
-    Loaded.finish(lit === lamps.length ? "Dawn! Every lantern is lit" : "Dawn! You kept the garden awake");
+    Loaded.finish(lit === lamps.length ? "Dawn! Every lamp is lit" : "Dawn! You kept the garden awake");
   } else line();
 });

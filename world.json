@@ -2,14 +2,14 @@
   "format": "loaded-studio/1",
   "title": "Firefly Night Shift",
   "slug": "firefly-night-shift",
-  "description": "Keep the firefly lanterns awake until dawn. If four are asleep at once, the garden goes dark.",
+  "description": "Keep the firefly lamps awake until dawn. If four are asleep at once, the garden goes dark.",
   "mode": "custom",
   "category": "game",
   "seconds": 100,
   "points": 10,
   "palette": "midnight",
   "surface": "stone",
-  "skyline": true,
+  "skyline": false,
   "rows": [
     "11111111111",
     "11111111111",
@@ -38,7 +38,7 @@
       "x": 0,
       "y": 9,
       "rot": 4,
-      "name": "Rose lantern",
+      "name": "Rose lamp",
       "on": true
     },
     {
@@ -47,7 +47,7 @@
       "x": 0,
       "y": 4,
       "rot": 4,
-      "name": "Iris lantern",
+      "name": "Iris lamp",
       "on": true
     },
     {
@@ -56,7 +56,7 @@
       "x": 0,
       "y": 0,
       "rot": 4,
-      "name": "Lily lantern",
+      "name": "Lily lamp",
       "on": true
     },
     {
@@ -65,7 +65,7 @@
       "x": 5,
       "y": 0,
       "rot": 4,
-      "name": "Marigold lantern",
+      "name": "Marigold lamp",
       "on": true
     },
     {
@@ -74,7 +74,7 @@
       "x": 10,
       "y": 0,
       "rot": 4,
-      "name": "Violet lantern",
+      "name": "Violet lamp",
       "on": true
     },
     {
@@ -83,7 +83,7 @@
       "x": 10,
       "y": 5,
       "rot": 4,
-      "name": "Poppy lantern",
+      "name": "Poppy lamp",
       "on": true
     },
     {
@@ -92,7 +92,7 @@
       "x": 8,
       "y": 8,
       "rot": 4,
-      "name": "Fern lantern",
+      "name": "Fern lamp",
       "on": true
     },
     {
@@ -101,72 +101,120 @@
       "x": 3,
       "y": 10,
       "rot": 4,
-      "name": "Bluebell lantern",
+      "name": "Bluebell lamp",
       "on": true
     },
     {
       "id": "moonflower",
-      "kind": "table",
+      "kind": "model",
       "x": 4,
-      "y": 5,
+      "y": 4,
       "rot": 4,
-      "name": "Moonflower"
+      "name": "Moonflower",
+      "model": "moonflower",
+      "width": 3,
+      "depth": 3,
+      "height": 3,
+      "solid": true
     },
     {
       "id": "dew-left",
       "kind": "crystal",
-      "x": 1,
-      "y": 1,
+      "x": 0,
+      "y": 10,
       "rot": 4,
       "name": "Moon dew"
     },
     {
       "id": "dew-right",
       "kind": "crystal",
-      "x": 9,
-      "y": 2,
+      "x": 10,
+      "y": 3,
       "rot": 4,
       "name": "Moon dew"
     },
     {
       "id": "hive",
-      "kind": "shelves",
+      "kind": "model",
       "x": 2,
       "y": 0,
       "rot": 4,
-      "name": "Firefly house"
+      "name": "Firefly house",
+      "model": "hive",
+      "width": 1,
+      "depth": 1,
+      "height": 1.9,
+      "solid": true
+    },
+    {
+      "id": "cart",
+      "kind": "model",
+      "x": 7,
+      "y": 0,
+      "rot": 4,
+      "name": "Potting bench",
+      "model": "cart",
+      "width": 2,
+      "depth": 1,
+      "height": 1.6,
+      "solid": true
     },
     {
       "id": "trough-tulip",
-      "kind": "plant",
+      "kind": "model",
       "x": 0,
       "y": 6,
       "rot": 4,
-      "name": "Tulip trough"
+      "name": "Tulip trough",
+      "model": "tulips",
+      "width": 1,
+      "depth": 2,
+      "height": 0.9,
+      "solid": true
     },
     {
       "id": "trough-blue",
-      "kind": "plant",
+      "kind": "model",
       "x": 10,
       "y": 7,
       "rot": 4,
-      "name": "Bluebell trough"
+      "name": "Bluebell trough",
+      "model": "bluebells",
+      "width": 1,
+      "depth": 2,
+      "height": 0.9,
+      "solid": true
     },
     {
-      "id": "palm",
-      "kind": "palm",
-      "x": 0,
-      "y": 2,
+      "id": "trough-moon",
+      "kind": "model",
+      "x": 5,
+      "y": 10,
       "rot": 4,
-      "name": "Salon palm"
+      "name": "Moonbell trough",
+      "model": "moonbells",
+      "width": 2,
+      "depth": 1,
+      "height": 0.9,
+      "solid": true
     },
     {
       "id": "fern-pot",
+      "kind": "plant",
+      "x": 0,
+      "y": 2,
+      "rot": 4,
+      "name": "Green fern"
+    },
+    {
+      "id": "fern-two",
       "kind": "plant",
       "x": 10,
       "y": 2,
       "rot": 4,
       "name": "Green fern"
     }
-  ]
+  ],
+  "shell": "room",
+  "avatar": "gardener"
 }
