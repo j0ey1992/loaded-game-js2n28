@@ -1,122 +1,172 @@
 {
   "format": "loaded-studio/1",
-  "title": "Harbour workshop",
-  "slug": "harbour-workshop",
-  "description": "Try the velvet chair or tap the arcade machine, then make the workshop yours.",
-  "mode": "room",
-  "seconds": 90,
-  "points": 25,
+  "title": "Firefly Night Shift",
+  "slug": "firefly-night-shift",
+  "description": "Keep the firefly lanterns awake until dawn. If four are asleep at once, the garden goes dark.",
+  "mode": "custom",
+  "category": "game",
+  "seconds": 100,
+  "points": 10,
   "palette": "midnight",
-  "surface": "plank",
+  "surface": "stone",
   "skyline": true,
   "rows": [
-    "00000000x",
-    "000000000",
-    "000000000",
-    "000000000",
-    "000000000",
-    "000000000",
-    "000000000",
-    "x00000000"
+    "11111111111",
+    "11111111111",
+    "11000000000",
+    "11000000000",
+    "11000000000",
+    "11000000000",
+    "11000000000",
+    "11000000000",
+    "11000000000",
+    "1100000000x",
+    "110000000xx"
   ],
   "objects": [
     {
       "id": "start",
       "kind": "spawn",
+      "x": 5,
+      "y": 8,
+      "rot": 0,
+      "name": "Garden gate"
+    },
+    {
+      "id": "rose",
+      "kind": "light",
+      "x": 0,
+      "y": 9,
+      "rot": 4,
+      "name": "Rose lantern",
+      "on": true
+    },
+    {
+      "id": "iris",
+      "kind": "light",
+      "x": 0,
+      "y": 4,
+      "rot": 4,
+      "name": "Iris lantern",
+      "on": true
+    },
+    {
+      "id": "lily",
+      "kind": "light",
+      "x": 0,
+      "y": 0,
+      "rot": 4,
+      "name": "Lily lantern",
+      "on": true
+    },
+    {
+      "id": "marigold",
+      "kind": "light",
+      "x": 5,
+      "y": 0,
+      "rot": 4,
+      "name": "Marigold lantern",
+      "on": true
+    },
+    {
+      "id": "violet",
+      "kind": "light",
+      "x": 10,
+      "y": 0,
+      "rot": 4,
+      "name": "Violet lantern",
+      "on": true
+    },
+    {
+      "id": "poppy",
+      "kind": "light",
+      "x": 10,
+      "y": 5,
+      "rot": 4,
+      "name": "Poppy lantern",
+      "on": true
+    },
+    {
+      "id": "fern",
+      "kind": "light",
+      "x": 8,
+      "y": 8,
+      "rot": 4,
+      "name": "Fern lantern",
+      "on": true
+    },
+    {
+      "id": "bluebell",
+      "kind": "light",
+      "x": 3,
+      "y": 10,
+      "rot": 4,
+      "name": "Bluebell lantern",
+      "on": true
+    },
+    {
+      "id": "moonflower",
+      "kind": "table",
       "x": 4,
       "y": 5,
       "rot": 4,
-      "name": "Spawn"
+      "name": "Moonflower"
+    },
+    {
+      "id": "dew-left",
+      "kind": "crystal",
+      "x": 1,
+      "y": 1,
+      "rot": 4,
+      "name": "Moon dew"
+    },
+    {
+      "id": "dew-right",
+      "kind": "crystal",
+      "x": 9,
+      "y": 2,
+      "rot": 4,
+      "name": "Moon dew"
+    },
+    {
+      "id": "hive",
+      "kind": "shelves",
+      "x": 2,
+      "y": 0,
+      "rot": 4,
+      "name": "Firefly house"
+    },
+    {
+      "id": "trough-tulip",
+      "kind": "plant",
+      "x": 0,
+      "y": 6,
+      "rot": 4,
+      "name": "Tulip trough"
+    },
+    {
+      "id": "trough-blue",
+      "kind": "plant",
+      "x": 10,
+      "y": 7,
+      "rot": 4,
+      "name": "Bluebell trough"
     },
     {
       "id": "palm",
       "kind": "palm",
       "x": 0,
-      "y": 0,
-      "rot": 4,
-      "name": "Salon palm"
-    },
-    {
-      "id": "light",
-      "kind": "light",
-      "x": 2,
-      "y": 0,
-      "rot": 4,
-      "name": "Garden light",
-      "on": true
-    },
-    {
-      "id": "arcade",
-      "kind": "arcade",
-      "x": 3,
-      "y": 0,
-      "rot": 4,
-      "name": "Arcade cabinet"
-    },
-    {
-      "id": "blue",
-      "kind": "blue",
-      "x": 4,
-      "y": 0,
-      "rot": 4,
-      "name": "Blue arcade"
-    },
-    {
-      "id": "plant",
-      "kind": "plant",
-      "x": 7,
-      "y": 0,
-      "rot": 4,
-      "name": "Green fern"
-    },
-    {
-      "id": "jukebox",
-      "kind": "jukebox",
-      "x": 0,
-      "y": 3,
-      "rot": 2,
-      "name": "Jukebox"
-    },
-    {
-      "id": "other-palm",
-      "kind": "palm",
-      "x": 0,
-      "y": 6,
-      "rot": 4,
-      "name": "Salon palm"
-    },
-    {
-      "id": "lamp",
-      "kind": "lamp",
-      "x": 8,
-      "y": 4,
-      "rot": 4,
-      "name": "Floor lamp",
-      "on": true
-    },
-    {
-      "id": "table",
-      "kind": "table",
-      "x": 6,
       "y": 2,
       "rot": 4,
-      "name": "Coffee table"
+      "name": "Salon palm"
     },
     {
-      "id": "reading-chair",
-      "kind": "model",
-      "x": 5,
-      "y": 3,
+      "id": "fern-pot",
+      "kind": "plant",
+      "x": 10,
+      "y": 2,
       "rot": 4,
-      "name": "Velvet reading chair",
-      "model": "velvet",
-      "width": 1,
-      "depth": 1,
-      "height": 1.3,
-      "solid": true,
-      "seatHeight": 0.56
+      "name": "Green fern"
     }
-  ],
-  "category": "room",
-  "avatar": "skipper"
+  ]
 }
