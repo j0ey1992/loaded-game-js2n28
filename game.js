@@ -2,10 +2,10 @@
 const NAMES = { rose: "Rose", iris: "Iris", lily: "Lily", marigold: "Marigold", violet: "Violet", poppy: "Poppy", fern: "Fern", bluebell: "Bluebell" };
 const FULL = 3;         // drops of nectar you can carry
 const TOO_DARK = 4;     // this many asleep at once and the night is lost
-const WARNING = 8;      // seconds of flicker before a lamp goes out
+const WARNING = 9;      // seconds of flicker before a lamp goes out
 
 const lamps = Loaded.objects().filter(o => o.kind === "light")
-  .map(o => ({ id: o.id, x: o.x, y: o.y, state: "awake", since: 0, rested: 0, shown: true }));
+  .map(o => ({ id: o.id, x: o.x, y: o.y, state: "awake", since: 0, rested: -10, shown: true }));
 const flower = Loaded.objects().find(o => o.id === "moonflower");
 const fw = flower.width || 2, fd = flower.depth || 1;
 
@@ -71,10 +71,10 @@ function fellAsleep(l) {
 }
 
 function pace() {           // seconds until the next lamp gets drowsy
-  if (now < 25) return 5.6;
-  if (now < 50) return 4.8;
-  if (now < 75) return 4.4;
-  return 3.6;
+  if (now < 25) return 6.0;
+  if (now < 50) return 5.2;
+  if (now < 75) return 4.7;
+  return 3.9;
 }
 function doze() {
   // Never one that was woken a moment ago, and never the same one twice in a row.
@@ -119,10 +119,10 @@ Loaded.on("tick", ({ elapsed }) => {
   const part = now < 25 ? 0 : now < 50 ? 1 : now < 75 ? 2 : 3;
   if (part > chapter) {
     chapter = part;
-    tell(["", "The wind picks up. Fireflies get sleepier", "A gust! Two at a time now", "Almost dawn. Hold on!"][part], 2.4);
+    tell(["", "The wind picks up. Fireflies get sleepier", "A gust shakes the lamps!", "Almost dawn. Hold on!"][part], 2.4);
     if (part === 2) doze();
   }
-  if (part === 2 && !gust && now > 62) { gust = true; doze(); doze(); }
+  if (part === 2 && !gust && now > 62) { gust = true; doze(); }
 
   if (asleep() >= TOO_DARK) {
     running = false;

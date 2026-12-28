@@ -44,7 +44,7 @@ def flowertile(x, y, z, c0, c1, n):
     ringline(outline(.84, .84, .08), .012, mat('tilebrass', '#c4934a', .3, metal=.9), x, -y, z + .014)
     P = petalshape(.33, .30 if n < 7 else .2)
     for k in range(n):
-        extrude(P, .014, x, -y, z + .01, mat('fl' + (c0 if k % 2 else c1), c0 if k % 2 else c1, .2, coat=.9), .004, rz=k * 2 * pi / n + .3)
+        extrude(P, .014, x, -y, z + .01 + .004 * k / n, mat('fl' + (c0 if k % 2 else c1), c0 if k % 2 else c1, .2, coat=.9), .004, rz=k * 2 * pi / n + .3)
     disc(.085, .03, x, -y, z + .012, mat('tileeye', '#ffcf5a', .3, coat=.6), .01, 32)
 
 
@@ -95,7 +95,7 @@ def make():
         for r in range(2): bx(1.5, 1.525, 1.5 + k * .3 + .01, 1.5 + k * .3 + .29, .06 + r * .34, .38 + r * .34, glaze[q.randrange(3)], .012, seg=2)
     for k in range(int((W1 - 1.5) / .3)):
         for r in range(2): bx(1.5 + k * .3 + .01, 1.5 + k * .3 + .29, 1.5, 1.525, .06 + r * .34, .38 + r * .34, glaze[q.randrange(3)], .012, seg=2)
-    bx(1.38, 1.56, 1.38, D1, UP - .055, UP + .012, copper, .025); bx(1.38, W1, 1.38, 1.56, UP - .055, UP + .012, copper, .025)
+    bx(1.38, 1.56, 1.38, D1, UP - .055, UP + .012, copper, .025); bx(1.38, W1, 1.38, 1.56, UP - .058, UP + .009, copper, .025)
 
     # A ring of inlay round the great flower: copper lines and moons in every phase.
     for r in (1.72, 2.32): loop(r + .28, .004, copper, .014, 5, -5)
@@ -181,7 +181,7 @@ def make():
         for u in (3.28, 6.72): vine(w, u, UP + .3, top - .5, q)
     vine(Wall(True), D1 - .35, UP + .3, 3.9, q); vine(Wall(False), W1 - .35, UP + .3, 3.7, q)
     vine(Wall(True), .02, 2.0, top - .3, q, .1); vine(Wall(False), .1, 2.0, top - .3, q, .1)
-    bx(-.8, -.42, -.8, -.42, UP, top, iron, .05); bx(-1.0, -.4, -1.0, -.4, top, top + .3, iron, .02)
+    bx(-.8, -.42, -.8, -.42, UP, top, iron, .05); bx(-1.0, -.4, -1.0, -.4, top - .01, top + .315, iron, .02)
     bx(-.97, -.545, D1 - .01, D1 + .035, UP - .1, top, iron, .01); bx(W1 - .01, W1 + .035, -.97, -.545, UP - .1, top, iron, .01)
 
     # Moonlight falls in from the left; the lamps of the game bring the warmth.
